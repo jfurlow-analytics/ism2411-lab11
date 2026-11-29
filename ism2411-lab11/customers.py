@@ -75,3 +75,26 @@ for record in customers:
     tier = record["tier"]
     discount_amount = purchase * tier_discounts.get(tier, 0)
     print(f"{record['name']} | {tier} | Discount: ${discount_amount:.2f}")
+
+# Exercise 7: Nested catalog
+catalog = {
+    "Widget A": {"price": 9.99, "stock": 150},
+    "Gadget C": {"price": 49.99, "stock": 8},
+}
+for product, details in catalog.items():
+    if details["stock"] < 20:
+        print(f"LOW STOCK: {product} ({details['stock']} left)")
+
+# Exercise 8: Sales by region
+transactions = [
+    {"region": "South", "amount": 300},
+    {"region": "North", "amount": 150},
+    {"region": "South", "amount": 200},
+]
+summary = {}
+for transaction in transactions:
+    region = transaction["region"]
+    summary[region] = summary.get(region, 0) + transaction["amount"]
+
+for region in sorted(summary):
+    print(f"{region}: {summary[region]}")
