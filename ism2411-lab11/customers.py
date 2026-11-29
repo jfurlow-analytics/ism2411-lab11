@@ -29,3 +29,19 @@ customer["tier"] = "platinum"
 print(customer)
 del customer["email"]
 print(customer)
+
+# Exercise 3: Safe lookup
+print(customer.get("email", "no email on file"))
+try:
+    print(customer["email"])
+except KeyError as error:
+    print(f"KeyError caught for missing key {error}")
+
+# Exercise 4: Iterate
+for key, value in customer.items():
+    print(f"{key}: {value}")
+
+# .items() yields key-value pairs. Iterating over the dictionary directly
+# yields keys, and customer[key] can retrieve each value if needed.
+for key in customer:
+    print(key)
